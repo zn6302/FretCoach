@@ -1,0 +1,173 @@
+{
+ "A1_false_alarm": {
+  "quiet": {
+   "Em": 0.0,
+   "Am": 0.0,
+   "C": 0.0,
+   "F_easy": 0.04,
+   "G_easy": 0.0,
+   "G": 0.08,
+   "D": 0.0
+  },
+  "noisy": {
+   "Em": 0.0,
+   "Am": 0.08,
+   "C": 0.16,
+   "F_easy": 0.12,
+   "G_easy": 0.0,
+   "G": 0.12,
+   "D": 0.2
+  },
+  "detuned": {
+   "Em": 0.04,
+   "Am": 0.0,
+   "C": 0.0,
+   "F_easy": 0.08,
+   "G_easy": 0.0,
+   "G": 0.2,
+   "D": 0.0
+  }
+ },
+ "A2": {
+  "quiet": {
+   "dead": {
+    "n": 136,
+    "detected": 0.412,
+    "detected_audible_only": 0.636,
+    "right_string_and_kind": 0.404,
+    "share_on_audio_blind_strings": 0.353
+   },
+   "fret": {
+    "n": 144,
+    "detected": 0.938,
+    "detected_audible_only": 0.938,
+    "right_string_and_kind": 0.688,
+    "share_on_audio_blind_strings": 0.0
+   },
+   "extra": {
+    "n": 32,
+    "detected": 0.844,
+    "detected_audible_only": 0.844,
+    "right_string_and_kind": 0.781,
+    "share_on_audio_blind_strings": 0.0
+   }
+  },
+  "noisy": {
+   "dead": {
+    "n": 136,
+    "detected": 0.368,
+    "detected_audible_only": 0.489,
+    "right_string_and_kind": 0.301,
+    "share_on_audio_blind_strings": 0.353
+   },
+   "fret": {
+    "n": 144,
+    "detected": 0.917,
+    "detected_audible_only": 0.917,
+    "right_string_and_kind": 0.611,
+    "share_on_audio_blind_strings": 0.0
+   },
+   "extra": {
+    "n": 32,
+    "detected": 0.812,
+    "detected_audible_only": 0.812,
+    "right_string_and_kind": 0.781,
+    "share_on_audio_blind_strings": 0.0
+   }
+  },
+  "detuned": {
+   "dead": {
+    "n": 136,
+    "detected": 0.449,
+    "detected_audible_only": 0.659,
+    "right_string_and_kind": 0.426,
+    "share_on_audio_blind_strings": 0.353
+   },
+   "fret": {
+    "n": 144,
+    "detected": 0.896,
+    "detected_audible_only": 0.896,
+    "right_string_and_kind": 0.66,
+    "share_on_audio_blind_strings": 0.0
+   },
+   "extra": {
+    "n": 32,
+    "detected": 0.656,
+    "detected_audible_only": 0.656,
+    "right_string_and_kind": 0.625,
+    "share_on_audio_blind_strings": 0.0
+   }
+  }
+ },
+ "A3": {
+  "quiet": {
+   "exactly_one_onset": 1.0,
+   "zero": 0.0,
+   "two_plus": 0.0,
+   "chord_id_acc": 0.823
+  },
+  "noisy": {
+   "exactly_one_onset": 0.989,
+   "zero": 0.011,
+   "two_plus": 0.0,
+   "chord_id_acc": 0.717
+  },
+  "detuned": {
+   "exactly_one_onset": 1.0,
+   "zero": 0.0,
+   "two_plus": 0.0,
+   "chord_id_acc": 0.789
+  }
+ },
+ "audio_blind": {
+  "Em": [
+   4,
+   2,
+   1
+  ],
+  "Am": [
+   3,
+   1
+  ],
+  "C": [
+   2,
+   1
+  ],
+  "F_easy": [],
+  "G_easy": [
+   1
+  ],
+  "G": [
+   3,
+   2,
+   1
+  ],
+  "D": [
+   2
+  ]
+ },
+ "A4_vote": {
+  "quiet": {
+   "false_alarm_groups": 0.0,
+   "n_clean_groups": 35,
+   "error_found_right_string": 0.654,
+   "error_found_right_string_audible_only": 0.773,
+   "n_error_groups": 78
+  },
+  "noisy": {
+   "false_alarm_groups": 0.029,
+   "n_clean_groups": 35,
+   "error_found_right_string": 0.551,
+   "error_found_right_string_audible_only": 0.652,
+   "n_error_groups": 78
+  },
+  "detuned": {
+   "false_alarm_groups": 0.0,
+   "n_clean_groups": 35,
+   "error_found_right_string": 0.577,
+   "error_found_right_string_audible_only": 0.682,
+   "n_error_groups": 78
+  }
+ },
+ "analysis_ms_mean": 12.3
+}

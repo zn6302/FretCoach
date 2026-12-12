@@ -1,0 +1,77 @@
+{
+ "calm_k0.4": {
+  "hand_detected": 1.0,
+  "landmark_jitter_across_mm_median": 1.24,
+  "per_finger_raw": {
+   "index": 1.0,
+   "middle": 1.0,
+   "ring": 0.982
+  },
+  "per_finger_median10": {
+   "index": 1.0,
+   "middle": 1.0,
+   "ring": 1.0
+  },
+  "all3_raw": 0.982,
+  "all3_median10": 1.0,
+  "judged_share_with_edge_guard": 0.982,
+  "all3_median10_with_edge_guard": 1.0,
+  "vote15_false_wrong_rate": 0.0,
+  "vote15_all_ok_rate": 1.0,
+  "median10_false_wrong_rate": 0.0,
+  "still<2.0px: judged_share": 0.22,
+  "still<2.0px: all3_median10": 1.0,
+  "still<4.0px: judged_share": 0.629,
+  "still<4.0px: all3_median10": 1.0
+ },
+ "normal_k0.4": {
+  "hand_detected": 1.0,
+  "landmark_jitter_across_mm_median": 1.62,
+  "per_finger_raw": {
+   "index": 0.896,
+   "middle": 0.878,
+   "ring": 0.72
+  },
+  "per_finger_median10": {
+   "index": 0.949,
+   "middle": 0.918,
+   "ring": 0.84
+  },
+  "all3_raw": 0.633,
+  "all3_median10": 0.762,
+  "judged_share_with_edge_guard": 0.722,
+  "all3_median10_with_edge_guard": 0.84,
+  "vote15_false_wrong_rate": 0.102,
+  "vote15_all_ok_rate": 0.789,
+  "median10_false_wrong_rate": 0.238,
+  "still<2.0px: judged_share": 0.022,
+  "still<2.0px: all3_median10": 0.9,
+  "still<4.0px: judged_share": 0.067,
+  "still<4.0px: all3_median10": 0.767
+ },
+ "lively_k0.4": {
+  "hand_detected": 0.887,
+  "landmark_jitter_across_mm_median": 1.85,
+  "per_finger_raw": {
+   "index": 0.91,
+   "middle": 0.905,
+   "ring": 0.564
+  },
+  "per_finger_median10": {
+   "index": 0.995,
+   "middle": 0.972,
+   "ring": 0.707
+  },
+  "all3_raw": 0.514,
+  "all3_median10": 0.694,
+  "judged_share_with_edge_guard": 0.754,
+  "all3_median10_with_edge_guard": 0.704,
+  "vote15_false_wrong_rate": 0.211,
+  "vote15_all_ok_rate": 0.742,
+  "median10_false_wrong_rate": 0.306,
+  "still<2.0px: judged_share": 0.048,
+  "still<2.0px: all3_median10": 0.526,
+  "still<4.0px: judged_share": 0.055,
+  "still<4.0px: all3_median10": 0.545
+ }
+}
