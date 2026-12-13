@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FretCoach 吉他和弦教練</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Fret<b>Coach</b></div>
+  <nav class="tabs" id="tabs">
+    <button data-mode="setup">① 準備</button>
+    <button data-mode="learn">② 學和弦</button>
+    <button data-mode="drill">③ 換和弦</button>
+    <button data-mode="song">④ 跟彈歌曲</button>
+  </nav>
+  <div class="status">
+    <span class="pill" id="pill-cam">鏡頭</span>
+    <span class="pill" id="pill-track">指板</span>
+    <span class="pill" id="pill-mic">麥克風 <i class="meter"><i id="mic-level"></i></i></span>
+    <button class="pill rec hidden" id="btn-rec">● 錄影</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage">
+    <div class="video-wrap" id="video-wrap">
+      <img id="video" src="/video.mjpg" alt="鏡頭畫面">
+      <canvas id="overlay"></canvas>
+      <div class="calib-guide hidden" id="calib-guide"></div>
+      <div class="toast hidden" id="toast"></div>
+      <div class="lane hidden" id="lane"><div class="playhead"></div><div class="lane-track" id="lane-track"></div>
+        <div class="beats" id="beats"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="feedback" id="feedback">
+      <span class="fb-icon" id="fb-icon">…</span>
+      <span class="fb-body"><span class="fb-text" id="fb-text">正在啟動…</span><small class="fb-sub" id="fb-sub"></small></span>
+      <span class="fb-src" id="fb-src"></span>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <!-- SETUP -->
+    <div class="mode" id="mode-setup">
+      <h2>開始前的三件事</h2>
+      <ol class="steps">
+        <li id="step-cam"><b>擺好吉他和鏡頭</b><p>畫面上有一個<strong>淡淡的吉他輪廓</strong>：把真的吉他移到和它重疊。<strong>琴頭靠近鏡頭</strong>、在畫面右邊，<strong>左手在畫面中間</strong>，琴身切出畫面或斜一點都沒關係。對好後按「對準了」，系統會自己找琴枕和琴格線，不用點。</p>
+          <button class="primary" id="btn-ghost">對準了，自動校正</button> <button id="btn-ghost-save" title="現在的擺法很好用時按：之後的輪廓就照這個">記住現在的擺法</button>
+          <span class="check" id="chk-cam"></span><p class="small" id="ghost-msg"></p></li>
+        <li id="step-tune"><b>調音</b><p>一次撥一條空弦。</p>
+          <div class="tuner" id="tuner"><div class="tuner-string" id="tuner-string">–</div>
+            <div class="tuner-scale"><i class="tuner-needle" id="tuner-needle"></i><i class="tuner-mid"></i></div>
+            <div class="tuner-cents" id="tuner-cents">撥一條弦</div></div></li>
+        <li id="step-calib"><b>（對不準時）手動校正</b><p>輪廓對不上或自動校正失敗時才需要：畫面會定格，依照提示在琴頸上點四下（大概點準就好）。之後系統會<strong>自動對齊</strong>到真正的琴枕、琴格線和弦上。點的時候第 1–3 格不要被手擋住。</p>
+          <button class="primary" id="btn-calib">開始校正</button> <button id="btn-realign" title="格線跑掉時按：自動重新對齊，不用重點">重新對齊</button>
+          <span class="check" id="chk-calib"></span><p class="small" id="align-msg"></p></li>
+        <li id="step-fcal" class="hidden"><b>手指校正</b><p>不用另外做：學和弦時<strong>每個和弦第一次成功</strong>，系統就會記住你的手指在畫面上的樣子。標記對不上時，按好和弦再按「✓ 我按對了」。</p>
+          <button id="btn-fcal" class="hidden"></button><button id="btn-fcal-reset" class="hidden"></button><span class="check" id="chk-fcal"></span><p class="small" id="fcal-msg"></p></li>
+      </ol>
+      <p class="muted small">按鍵：<kbd>m</kbd> 鏡像畫面　<kbd>c</kbd> 重新校正　<kbd>1</kbd>–<kbd>4</kbd> 切換模式</p>
+    </div>
+
+    <!-- LEARN -->
+    <div class="mode hidden" id="mode-learn">
+      <div class="chord-head"><div class="chord-name" id="learn-name">Em</div>
+        <div class="reps" id="learn-reps"></div></div>
+      <div class="diagram" id="learn-diagram"></div>
+      <p class="tip" id="learn-tip"></p>
+      <p class="why muted" id="learn-why"></p>
+      <div class="lesson-list" id="lesson-list"></div>
+      <button class="wide primary" id="pluck-start" title="按好和弦，一條一條撥，系統告訴你哪一條弦悶掉、該動哪根手指">🔍 逐弦檢查：哪一條弦沒響？</button>
+      <div class="pluck-box hidden" id="pluck-box">
+        <div class="pluck-head"><b>逐弦檢查</b><span class="muted small" id="pluck-prog"></span></div>
+        <p class="muted small">按好和弦不要放開，照亮起來的弦一條一條撥（虛線是下一條）。綠 ✓ = 乾淨，紅 ✕ = 要修。</p>
+        <div class="row"><button id="pluck-dead">這條沒聲音</button><button id="pluck-skip">跳過</button>
+          <button class="primary" id="pluck-retry">只重撥沒過的</button><button id="pluck-stop">結束</button></div>
+      </div>
+      <button class="wide" id="learn-teach" title="畫面上的點和你的手指對不上時：按好和弦，按這裡，系統會記住你的手指在畫面上的樣子">✓ 我按對了，記住我的手指</button>
+      <div class="row"><button id="learn-prev">← 上一個</button><button class="primary" id="learn-next">下一個 →</button></div>
+      <p class="muted small" id="learn-fade"></p>
+    </div>
+
+    <!-- DRILL -->
+    <div class="mode hidden" id="mode-drill">
+      <h2>一分鐘換和弦</h2>
+      <p class="muted small">兩個和弦來回換，每換對一次算一次。不用刷弦，手指放對就算。</p>
+      <select id="drill-pair"></select>
+      <div class="drill-pair"><div class="drill-card" id="drill-a"></div><div class="drill-arrow">⇄</div><div class="drill-card" id="drill-b"></div></div>
+      <div class="drill-stats"><div><span class="big" id="drill-count">0</span><span class="muted">次</span></div>
+        <div><span class="big" id="drill-time">60</span><span class="muted">秒</span></div>
+        <div><span class="mid" id="drill-best">0</span><span class="muted">最佳</span></div></div>
+      <button class="primary wide" id="drill-start">開始 60 秒</button>
+    </div>
+
+    <!-- SONG -->
+    <div class="mode hidden" id="mode-song">
+      <h2 id="song-title">小手拉大手</h2>
+      <div class="song-now"><div><span class="muted small">現在</span><div class="diagram small" id="song-cur"></div></div>
+        <div><span class="muted small">下一個</span><div class="diagram small dim" id="song-next"></div></div></div>
+      <div class="controls">
+        <label>速度 <span class="seg" id="tempo-seg"><button data-v="0.5">50%</button><button data-v="0.6">60%</button><button data-v="0.8">80%</button><button data-v="1">100%</button></span></label>
+        <label>段落 <select id="song-section"></select></label>
+        <label class="toggle"><input type="checkbox" id="song-wait"> 等待模式（按對才往下）</label>
+        <label class="toggle"><input type="checkbox" id="song-easyg"> 用簡易 G</label>
+      </div>
+      <div class="row"><button class="primary wide" id="song-play">▶ 開始</button></div>
+      <div class="song-meta"><span id="song-pos"></span><span id="song-score"></span></div>
+      <p class="muted small" id="song-strum"></p>
+      <div class="report hidden" id="song-report"></div>
+    </div>
+
+    <div class="heard" id="heard"><span class="muted small">聽到的刷弦</span><div id="heard-list"></div></div>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

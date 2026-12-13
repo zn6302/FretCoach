@@ -1,0 +1,102 @@
+{
+ "static_k0.4": {
+  "hand_detected": 1.0,
+  "landmark_jitter_across_mm_median": 1.37,
+  "per_finger_raw": {
+   "index": 1.0,
+   "middle": 1.0,
+   "ring": 0.996
+  },
+  "per_finger_median10": {
+   "index": 1.0,
+   "middle": 1.0,
+   "ring": 1.0
+  },
+  "all3_raw": 0.996,
+  "all3_median10": 1.0,
+  "judged_share_with_edge_guard": 1.0,
+  "all3_median10_with_edge_guard": 1.0,
+  "vote15_false_wrong_rate": 0.0,
+  "vote15_all_ok_rate": 1.0,
+  "median10_false_wrong_rate": 0.0,
+  "still<2.0px: judged_share": 1.0,
+  "still<2.0px: all3_median10": 1.0,
+  "still<4.0px: judged_share": 1.0,
+  "still<4.0px: all3_median10": 1.0
+ },
+ "calm_k0.4": {
+  "hand_detected": 1.0,
+  "landmark_jitter_across_mm_median": 1.31,
+  "per_finger_raw": {
+   "index": 1.0,
+   "middle": 1.0,
+   "ring": 0.949
+  },
+  "per_finger_median10": {
+   "index": 1.0,
+   "middle": 1.0,
+   "ring": 0.982
+  },
+  "all3_raw": 0.949,
+  "all3_median10": 0.982,
+  "judged_share_with_edge_guard": 0.838,
+  "all3_median10_with_edge_guard": 1.0,
+  "vote15_false_wrong_rate": 0.0,
+  "vote15_all_ok_rate": 0.982,
+  "median10_false_wrong_rate": 0.018,
+  "still<2.0px: judged_share": 0.18,
+  "still<2.0px: all3_median10": 1.0,
+  "still<4.0px: judged_share": 0.522,
+  "still<4.0px: all3_median10": 1.0
+ },
+ "normal_k0.4": {
+  "hand_detected": 1.0,
+  "landmark_jitter_across_mm_median": 2.19,
+  "per_finger_raw": {
+   "index": 0.871,
+   "middle": 0.649,
+   "ring": 0.64
+  },
+  "per_finger_median10": {
+   "index": 0.969,
+   "middle": 0.627,
+   "ring": 0.764
+  },
+  "all3_raw": 0.482,
+  "all3_median10": 0.533,
+  "judged_share_with_edge_guard": 0.673,
+  "all3_median10_with_edge_guard": 0.68,
+  "vote15_false_wrong_rate": 0.318,
+  "vote15_all_ok_rate": 0.498,
+  "median10_false_wrong_rate": 0.467,
+  "still<2.0px: judged_share": 0.018,
+  "still<2.0px: all3_median10": 0.75,
+  "still<4.0px: judged_share": 0.089,
+  "still<4.0px: all3_median10": 0.7
+ },
+ "lively_k0.4": {
+  "hand_detected": 0.982,
+  "landmark_jitter_across_mm_median": 2.15,
+  "per_finger_raw": {
+   "index": 0.855,
+   "middle": 0.742,
+   "ring": 0.486
+  },
+  "per_finger_median10": {
+   "index": 0.971,
+   "middle": 0.812,
+   "ring": 0.536
+  },
+  "all3_raw": 0.396,
+  "all3_median10": 0.516,
+  "judged_share_with_edge_guard": 0.457,
+  "all3_median10_with_edge_guard": 0.777,
+  "vote15_false_wrong_rate": 0.308,
+  "vote15_all_ok_rate": 0.57,
+  "median10_false_wrong_rate": 0.484,
+  "still<2.0px: judged_share": 0.029,
+  "still<2.0px: all3_median10": 0.615,
+  "still<4.0px: judged_share": 0.034,
+  "still<4.0px: all3_median10": 0.667
+ }
+}

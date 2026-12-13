@@ -9,3 +9,10 @@ demo/models/
 # per-user calibration and regenerable media
 demo/calib.json
 results/*.mp4
+
+# app runtime + Saturday recordings
+demo/progress.json
+demo/taught_offsets.json
+demo/ghost.json
+demo/finger_calib.json
+recordings/
